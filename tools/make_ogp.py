@@ -107,6 +107,9 @@ def _wrap_part(draw, text, fnt, max_width, prefer_comma=False):
             carry = ""
             while cur and cur[-1] in OPEN_BRACKETS:  # 行末禁則：開き括弧は次の行へ
                 carry, cur = cur[-1] + carry, cur[:-1]
+            # 数字と単位（5万円など）の間では改行しない：末尾の数字も次の行へ（タイトル用）
+            while prefer_comma and not tok[0].isdigit() and len(cur) > 1 and cur[-1].isdigit():
+                carry, cur = cur[-1] + carry, cur[:-1]
             lines.append(cur)
             cur = carry + tok
         else:
