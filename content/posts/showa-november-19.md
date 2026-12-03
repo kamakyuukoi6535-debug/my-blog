@@ -142,4 +142,4 @@ images: ["/images/showa-november-19-ogp.jpg"]
 
 *▼ 昭和の今日は何があった日？（前後の記事）*
 
-◀ 前の記事：[【11月5日】カローラ60年、マイカーはないが車はある](/posts/showa-november-05/) ｜ 次の記事：（近日公開）
+◀ 前の記事：[【11月5日】カローラ60年、マイカーはないが車はある](/posts/showa-november-05/) ｜ 次の記事：[【12月3日】マルタ会談と、冷戦の終わりの宣言](/posts/showa-december-03/) ▶
