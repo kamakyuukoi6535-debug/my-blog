@@ -90,7 +90,7 @@ CLOSE_PUNCT = "』」）】〉》］、。？！・…ー"
 BREAK_AFTER = "、。」』？！…　"
 
 
-def _wrap_part(draw, text, fnt, max_width, prefer_comma=False):
+def _wrap_part(draw, text, fnt, max_width, prefer_comma=False, keep_digits=False):
     """1文字ずつ幅を測って折り返す。「──」は分けず、閉じ括弧や句読点は行頭に置かない。
     prefer_comma なら、行の後半にある読点や閉じ括弧（、」』？！）の直後で改行する（タイトル用）"""
     lines, cur = [], ""
@@ -107,8 +107,8 @@ def _wrap_part(draw, text, fnt, max_width, prefer_comma=False):
             carry = ""
             while cur and cur[-1] in OPEN_BRACKETS:  # 行末禁則：開き括弧は次の行へ
                 carry, cur = cur[-1] + carry, cur[:-1]
-            # 数字と単位（5万円など）の間では改行しない：末尾の数字も次の行へ（タイトル用）
-            while prefer_comma and not tok[0].isdigit() and len(cur) > 1 and cur[-1].isdigit():
+            # 数字と単位（5万円、1945年など）の間では改行しない：末尾の数字も次の行へ（タイトル・説明文）
+            while (prefer_comma or keep_digits) and not tok[0].isdigit() and len(cur) > 1 and cur[-1].isdigit():
                 carry, cur = cur[-1] + carry, cur[:-1]
             lines.append(cur)
             cur = carry + tok
@@ -125,13 +125,13 @@ def _wrap_part(draw, text, fnt, max_width, prefer_comma=False):
     return lines
 
 
-def wrap(draw, text, fnt, max_width, split_dash=False):
+def wrap(draw, text, fnt, max_width, split_dash=False, keep_digits=False):
     """日本語向けの折り返し。split_dash なら「──」の手前で改行する（タイトル用）"""
     i = text.find("──") if split_dash else -1
     if i > 0:
         return (_wrap_part(draw, text[:i], fnt, max_width, split_dash)
                 + _wrap_part(draw, text[i:], fnt, max_width, split_dash))
-    return _wrap_part(draw, text, fnt, max_width, split_dash)
+    return _wrap_part(draw, text, fnt, max_width, split_dash, keep_digits)
 
 
 def build(slug, title, desc, category, out_path):
@@ -170,10 +170,13 @@ def build(slug, title, desc, category, out_path):
            fill=tuple(int(c * 0.55 + 60) for c in bg), width=1)
 
     # 説明文（2行まで、切れたら…）
-    all_lines = wrap(d, desc, font(FONT_REG, 25), 1040)
+    all_lines = wrap(d, desc, font(FONT_REG, 25), 1040, keep_digits=True)
     dl = all_lines[:2]
     if len(all_lines) > 2 and dl:
-        dl[-1] = dl[-1][:-1] + "…"
+        last = dl[-1]
+        k = max(last.rfind("。"), last.rfind("、"))
+        # 句読点の後ろに1〜3文字だけ残るとき（「U…」など）は、句読点の直後で切る
+        dl[-1] = (last[:k + 1] if 0 < k and len(last) - k - 1 <= 3 else last[:-1]) + "…"
     yy = divider_y + 40
     for line in dl:
         d.text((60, yy), line, font=font(FONT_REG, 25), fill=sub)
