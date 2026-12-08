@@ -146,4 +146,4 @@ images: ["/images/showa-december-05-ogp.jpg"]
 
 *▼ 昭和の今日は何があった日？（前後の記事）*
 
-◀ 前の記事：[【12月4日】月を横切った自転車は、大阪生まれだった](/posts/showa-december-04/) ｜ 次の記事：（近日公開）
+◀ 前の記事：[【12月4日】月を横切った自転車は、大阪生まれだった](/posts/showa-december-04/) ｜ 次の記事：[【12月6日】インベーダーゲームが「著作物」になった日](/posts/showa-december-06/) ▶
