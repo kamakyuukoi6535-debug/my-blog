@@ -70,10 +70,23 @@ def read_front_matter(path):
     return get("title"), get("description"), (m.group(1) if m else "")
 
 
+# 日付に紐づかない連載（タイトル末尾の「｜連載名」をラベルに回す）
+SERIES = ["いまも残る昭和なモノ"]
+
+
+def series_of(title):
+    for s in SERIES:
+        if "｜" + s in title:
+            return s
+    return ""
+
+
 def clean_title(t):
     """表示用にタイトルから連載名や日付の接頭辞を落とす"""
     t = re.sub(r"^【昭和の今日は何があった日？】\s*", "", t)
     t = re.sub(r"｜昭和の今日は何があった日？.*$", "", t)
+    for s in SERIES:
+        t = re.sub(r"｜%s.*$" % re.escape(s), "", t)
     t = re.sub(r"^昭和の今日は何があった日？\s*[～~](.+?)[～~]\s*", "", t)
     t = re.sub(r"^\d{1,2}月\d{1,2}日\s*[─―—–\-]{1,2}\s*", "", t)
     t = re.sub(r"^昭和\d+年\d{1,2}月\d{1,2}日\s*[─―—–\-]{1,2}\s*", "", t)
@@ -146,6 +159,8 @@ def build(slug, title, desc, category, out_path):
     ds = date_label(title)
     if category == "昭和の今日は何があった日？" and ds:
         kicker = "【昭和の今日は何があった日？】%s" % ds
+    elif series_of(title):
+        kicker = "【%s】" % series_of(title)
     else:
         kicker = category or "昭和44年男"
     d.text((60, 76), kicker, font=font(FONT_REG, 26), fill=accent)
