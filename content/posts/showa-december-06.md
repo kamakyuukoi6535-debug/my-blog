@@ -138,4 +138,4 @@ images: ["/images/showa-december-06-ogp.jpg"]
 
 *▼ 昭和の今日は何があった日？（前後の記事）*
 
-◀ 前の記事：[【12月5日】消えた5機と、ピンク・レディーの「UFO」](/posts/showa-december-05/) ｜ 次の記事：（近日公開）
+◀ 前の記事：[【12月5日】消えた5機と、ピンク・レディーの「UFO」](/posts/showa-december-05/) ｜ 次の記事：[【12月9日】フライデー襲撃事件と、写真週刊誌の時代](/posts/showa-december-09/) ▶
