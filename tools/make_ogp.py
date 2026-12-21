@@ -120,9 +120,11 @@ def _wrap_part(draw, text, fnt, max_width, prefer_comma=False, keep_digits=False
             carry = ""
             while cur and cur[-1] in OPEN_BRACKETS:  # 行末禁則：開き括弧は次の行へ
                 carry, cur = cur[-1] + carry, cur[:-1]
-            # 数字と単位（5万円、1945年など）の間では改行しない：末尾の数字も次の行へ（タイトル・説明文）
-            while (prefer_comma or keep_digits) and not tok[0].isdigit() and len(cur) > 1 and cur[-1].isdigit():
-                carry, cur = cur[-1] + carry, cur[:-1]
+            # 数字と単位（5万円、1945年など）の間や、カンマ・小数点を含む数字（34,060円、1.5％など）の
+            # 途中では改行しない：末尾の数字をまるごと次の行へ（タイトル・説明文）
+            if (prefer_comma or keep_digits) and (tok[0].isdigit() or tok in ",." or cur[-1:].isdigit()):
+                while len(cur) > 1 and (cur[-1].isdigit() or (cur[-1] in ",." and cur[-2].isdigit())):
+                    carry, cur = cur[-1] + carry, cur[:-1]
             lines.append(cur)
             cur = carry + tok
         else:
